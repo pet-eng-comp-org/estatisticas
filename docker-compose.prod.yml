@@ -16,8 +16,8 @@ x-logging: &logging
 services:
   estatisticas:
     container_name: estatisticas
-    # ghcr.io/pet-eng-comp-org/estatisticas:sha-d36f6798c63b32e61a2067c436072ca884c9ffe7
-    image: ghcr.io/pet-eng-comp-org/estatisticas@sha256:2d6592d0f5a7fcec3a973c643d45db8690e41384aa7ff352e9bccc8064ff067e
+    # ghcr.io/pet-eng-comp-org/estatisticas:sha-972b7f6441ae851d352e7f6fbb47a8ddf84c8f6c
+    image: ghcr.io/pet-eng-comp-org/estatisticas@sha256:71470875a90f0b3cce13d7836775a7c93c71e055be5467ddd2f7ac8895709b26
     logging: *logging
     restart: always
     # Mesmo volume do site anterior. Na primeira subida o banco novo
