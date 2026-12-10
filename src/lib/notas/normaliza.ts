@@ -70,6 +70,8 @@ export function semestreDe(ano: string | number, periodo: string | number): stri
   if (p === "1" || p === "2") return `${a}/${p}`;
   if (/^2\d\d$/.test(p)) return `${a}/${p.slice(-1)}`;
   if (/^3\d\d$/.test(p)) return `${a}/C`;
+  const extenso = p.match(/^([12])\s*[º°o]?\s*semestre$/i);
+  if (extenso) return `${a}/${extenso[1]}`;
   return `${a}/${p}`;
 }
 

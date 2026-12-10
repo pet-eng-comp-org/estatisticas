@@ -101,15 +101,21 @@ const doPar = (p: { codigo: string; semestre: string }) =>
 export function gravar(db: Banco, notas: NotaNova[], substituir: boolean): Resultado {
   const semestres = Array.from(new Set(notas.map((n) => n.semestre)));
   const pares = paresDe(notas);
-  const semMatricula = notas.filter((n) => !n.matricula);
 
-  if (semMatricula.length > 0 && !substituir) {
+  if (!substituir) {
+    const paresSemMatricula = new Set(notas.filter((n) => !n.matricula).map((n) => `${n.codigo}|${n.semestre}`));
     let existentes = 0;
-    for (const p of paresDe(semMatricula)) {
+    for (const p of pares) {
+      // Sem matrícula no arquivo novo, qualquer registro já gravado no par entra
+      // em conflito. Com matrícula no arquivo novo, conflita com registros antigos
+      // sem matrícula no banco, que não podem ser deduplicados.
+      const filtro = paresSemMatricula.has(`${p.codigo}|${p.semestre}`)
+        ? doPar(p)
+        : and(doPar(p), eq(schema.notas.matricula, ""));
       const [{ n }] = db
         .select({ n: sql<number>`count(*)` })
         .from(schema.notas)
-        .where(doPar(p))
+        .where(filtro)
         .all();
       existentes += n;
     }

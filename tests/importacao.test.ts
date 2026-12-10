@@ -86,6 +86,40 @@ describe("importação do relatório", () => {
     expect(contar()).toBe(4);
   });
 
+  it("lê o formato de período por extenso ('1º Semestre', '2º Semestre')", () => {
+    const { notas, problemas } = lerRelatorio(
+      csv(
+        "INF15927,PROGRAMAÇÃO I,Engenharia de Computação,8.5,Aprovado,2025,1º Semestre,Fulano,2024100001",
+        "INF15927,PROGRAMAÇÃO I,Engenharia de Computação,6,Aprovado,2025,2º Semestre,Fulano,2024100002",
+      ),
+    );
+    expect(problemas).toEqual([]);
+    expect(notas.map((n) => n.semestre)).toEqual(["2025/1", "2025/2"]);
+  });
+
+  it("com matrícula no arquivo e dados antigos sem matrícula no banco, exige substituir em vez de duplicar", () => {
+    gravar(
+      db,
+      lerRelatorio(
+        csv(
+          "INF15927,PROG I,Engenharia de Computação,8,Aprovado,2023,201,F,",
+          "MAT15925,CALC I,Engenharia de Computação,5,Aprovado,2023,201,F,",
+        ),
+      ).notas,
+      false,
+    );
+    const nova = lerRelatorio(
+      csv(
+        "INF15927,PROG I,Engenharia de Computação,8,Aprovado,2023,1,F,2022100001",
+        "INF15927,PROG I,Engenharia Elétrica,6,Aprovado,2023,1,F,2022100002",
+      ),
+    ).notas;
+    expect(gravar(db, nova, false)).toMatchObject({ ok: false, conflito: true, existentes: 1, semestres: ["2023/1"] });
+    expect(contar()).toBe(2);
+    expect(gravar(db, nova, true)).toMatchObject({ ok: true, removidos: 1, inseridos: 2 });
+    expect(contar()).toBe(3);
+  });
+
   it("dá nome a disciplina que ainda não existe no banco", () => {
     gravar(db, lerRelatorio(csv("INF99999,DISCIPLINA NOVA,Eng,8,Aprovado,2025,201,F,")).notas, false);
     expect(db.select().from(schema.disciplinas).all()).toEqual([

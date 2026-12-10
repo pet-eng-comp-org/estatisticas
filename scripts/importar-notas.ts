@@ -33,9 +33,9 @@ conexao.close();
 
 if (!resultado.ok) {
   console.error(
-    `O arquivo tem linhas sem MATR_ALUNO, e já existem ${resultado.existentes} notas dessas disciplinas ` +
-      `nos semestres ${resultado.semestres.join(", ")}. Sem a matrícula não dá para saber se é ` +
-      "reimportação ou dado novo. Rode de novo com --substituir para apagar e regravar só o que o arquivo cobre.",
+    `Já existem ${resultado.existentes} notas que não podem ser deduplicadas por matrícula ` +
+      `(arquivo ou banco sem MATR_ALUNO) nos semestres ${resultado.semestres.join(", ")}. ` +
+      "Rode de novo com --substituir para apagar e regravar só as disciplinas e semestres que o arquivo cobre.",
   );
   process.exit(1);
 }
