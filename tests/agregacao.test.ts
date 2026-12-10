@@ -53,10 +53,13 @@ describe("agregação das notas", () => {
     expect(porSemestre([nota("2024/1", "Aprovado", 6), nota("2024/1", "Aprovado", 8)])[0].mediana).toBe(7);
   });
 
-  it("lê os dois formatos de período do relatório", () => {
+  it("lê os formatos de período do relatório", () => {
     expect(semestreDe("2019", "2")).toBe("2019/2");
     expect(semestreDe("2023", "201")).toBe("2023/1");
     expect(semestreDe("2023", "202")).toBe("2023/2");
     expect(semestreDe("2023", "301")).toBe("2023/C");
+    expect(semestreDe("2022", "1º Semestre")).toBe("2022/1");
+    expect(semestreDe("2025", "2º Semestre")).toBe("2025/2");
+    expect(semestreDe("2024", "1o semestre")).toBe("2024/1");
   });
 });
