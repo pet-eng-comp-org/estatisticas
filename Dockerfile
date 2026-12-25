@@ -1,6 +1,6 @@
 # Fixada por digest, não pela tag: a tag node:24 troca de conteúdo sem aviso, e
 # duas construções da mesma revisão poderiam gerar imagens diferentes.
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS base
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
 
 # --- dependências (camada reaproveitada enquanto package*.json não mudam) ---
 FROM base AS deps
